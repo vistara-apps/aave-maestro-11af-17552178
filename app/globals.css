@@ -1,4 +1,3 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -49,11 +48,11 @@
   }
   
   .display-text {
-    @apply text-5xl font-bold text-textPrimary;
+    @apply text-4xl md:text-5xl font-bold text-textPrimary tracking-tight;
   }
   
   .headline-text {
-    @apply text-3xl font-semibold text-textPrimary;
+    @apply text-2xl md:text-3xl font-semibold text-textPrimary tracking-tight;
   }
   
   .body-text {
@@ -62,6 +61,21 @@
   
   .caption-text {
     @apply text-sm font-normal leading-5 text-textSecondary;
+  }
+  
+  /* Improved focus styles for accessibility */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+  
+  /* Improved scrollbar for dark theme */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
   }
   
   .app-container {

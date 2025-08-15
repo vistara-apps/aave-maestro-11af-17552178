@@ -1,4 +1,3 @@
-
 "use client";
 
 import { cn } from "@/lib/utils";
@@ -16,6 +15,8 @@ const Card = forwardRef<
       interactive ? "card-interactive" : "card",
       className
     )}
+    tabIndex={interactive ? 0 : undefined}
+    role={interactive ? "button" : undefined}
     {...props}
   />
 ));

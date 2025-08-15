@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -24,9 +23,13 @@ import {
   Share2, 
   Zap,
   ArrowUpRight,
-  Target
+  Target,
+  TrendingUp
 } from "lucide-react";
 import { useNotification, useOpenUrl } from "@coinbase/onchainkit/minikit";
+import { useToast, ToastContainer } from "./components/ui/toast";
+import { ErrorMessage } from "./components/ui/error-message";
+import { AaveCardSkeleton, PositionSkeletonRow, LeaderboardSkeletonRow } from "./components/ui/skeleton";
 
 const mockPortfolios = [
   { id: 'main', name: 'Main Portfolio', walletCount: 2 },
@@ -37,36 +40,94 @@ const mockPortfolios = [
 export default function AaveMaestroApp() {
   const [activeTab, setActiveTab] = useState<'portfolio' | 'markets' | 'leaderboard'>('portfolio');
   const [activePortfolio, setActivePortfolio] = useState('main');
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   
   const sendNotification = useNotification();
   const openUrl = useOpenUrl();
+  
+  const { toasts, showToast, hideToast } = useToast();
 
   const handleMarketAction = (action: string, market: AaveMarket) => {
     console.log(`${action} action for ${market.symbol}`);
     
-    // Simulate transaction notification
-    sendNotification({
-      title: `${action === 'deposit' ? 'Supply' : 'Borrow'} ${market.symbol}`,
-      body: `Ready to ${action} ${market.symbol} on Aave v3`
-    });
+    try {
+      // Simulate transaction notification
+      sendNotification({
+        title: `${action === 'deposit' ? 'Supply' : 'Borrow'} ${market.symbol}`,
+        body: `Ready to ${action} ${market.symbol} on Aave v3`
+      });
+      
+      // Show success toast
+      showToast({
+        variant: "success",
+        title: `${action === 'deposit' ? 'Supply' : 'Borrow'} initiated`,
+        description: `Your ${action} transaction for ${market.symbol} has been initiated.`
+      });
+    } catch (err) {
+      console.error(`Error during ${action} action:`, err);
+      
+      // Show error toast
+      showToast({
+        variant: "error",
+        title: "Transaction Failed",
+        description: `There was an error processing your ${action} transaction. Please try again.`
+      });
+    }
   };
 
   const handlePositionAction = (action: string, position: AavePosition) => {
     console.log(`${action} action for position ${position.positionId}`);
     
-    sendNotification({
-      title: `Manage ${position.assetSymbol} Position`,
-      body: `${action} action initiated for ${position.assetSymbol}`
-    });
+    try {
+      sendNotification({
+        title: `Manage ${position.assetSymbol} Position`,
+        body: `${action} action initiated for ${position.assetSymbol}`
+      });
+      
+      // Show success toast
+      showToast({
+        variant: "success",
+        title: `Position ${action} initiated`,
+        description: `Your ${action} action for ${position.assetSymbol} has been initiated.`
+      });
+    } catch (err) {
+      console.error(`Error during position ${action}:`, err);
+      
+      // Show error toast
+      showToast({
+        variant: "error",
+        title: "Action Failed",
+        description: `There was an error processing your ${action} action. Please try again.`
+      });
+    }
   };
 
   const handleShareLeaderboard = (entry: LeaderboardEntry) => {
     console.log('Sharing leaderboard entry:', entry);
     
-    sendNotification({
-      title: 'Shared to Farcaster!',
-      body: 'Your DeFi performance has been shared with the community'
-    });
+    try {
+      sendNotification({
+        title: 'Shared to Farcaster!',
+        body: 'Your DeFi performance has been shared with the community'
+      });
+      
+      // Show success toast
+      showToast({
+        variant: "info",
+        title: "Shared Successfully",
+        description: "Your DeFi performance has been shared with the Farcaster community."
+      });
+    } catch (err) {
+      console.error('Error sharing leaderboard entry:', err);
+      
+      // Show error toast
+      showToast({
+        variant: "error",
+        title: "Share Failed",
+        description: "There was an error sharing your performance. Please try again."
+      });
+    }
   };
 
   const handleOpenActivity = () => {
@@ -75,6 +136,9 @@ export default function AaveMaestroApp() {
 
   return (
     <AppShell>
+      {/* Toast Container */}
+      <ToastContainer toasts={toasts} />
+      
       <div className="space-y-xl">
         {/* Hero Section */}
         <div className="bg-gradient-to-br from-surface to-bg border-b border-border">
@@ -162,10 +226,36 @@ export default function AaveMaestroApp() {
               <PortfolioSummary summary={mockPortfolioSummary} />
 
               {/* Positions */}
-              <PositionsList
-                positions={mockPositions}
-                onPositionAction={handlePositionAction}
-              />
+              {isLoading ? (
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center space-x-sm">
+                      <Wallet className="text-accent" size={20} />
+                      <span>Your Positions</span>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="p-0">
+                    <div className="space-y-0">
+                      <PositionSkeletonRow />
+                      <PositionSkeletonRow />
+                    </div>
+                  </CardContent>
+                </Card>
+              ) : error ? (
+                <ErrorMessage 
+                  title="Failed to load positions" 
+                  message={error}
+                  onRetry={() => {
+                    setError(null);
+                    // Add retry logic here
+                  }}
+                />
+              ) : (
+                <PositionsList
+                  positions={mockPositions}
+                  onPositionAction={handlePositionAction}
+                />
+              )}
 
               {/* Quick Actions */}
               <Card>
@@ -199,10 +289,56 @@ export default function AaveMaestroApp() {
           )}
 
           {activeTab === 'markets' && (
-            <MarketOverview
-              markets={mockAaveMarkets}
-              onMarketAction={handleMarketAction}
-            />
+            isLoading ? (
+              <div className="space-y-xl">
+                {/* Market Stats Header Skeleton */}
+                <Card>
+                  <CardHeader>
+                    <div className="flex items-center space-x-sm">
+                      <Skeleton className="h-5 w-5 rounded-full" />
+                      <Skeleton className="h-6 w-48" />
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-lg text-center">
+                      {[...Array(4)].map((_, i) => (
+                        <div key={i} className="p-md">
+                          <Skeleton className="h-8 w-24 mx-auto mb-2" />
+                          <Skeleton className="h-4 w-20 mx-auto" />
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                {/* Supply Markets Skeleton */}
+                <div>
+                  <div className="flex items-center space-x-sm mb-lg">
+                    <Skeleton className="h-5 w-5 rounded-full" />
+                    <Skeleton className="h-6 w-32" />
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md md:gap-lg">
+                    {[...Array(4)].map((_, i) => (
+                      <AaveCardSkeleton key={i} />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : error ? (
+              <ErrorMessage 
+                title="Failed to load markets" 
+                message={error}
+                onRetry={() => {
+                  setError(null);
+                  // Add retry logic here
+                }}
+              />
+            ) : (
+              <MarketOverview
+                markets={mockAaveMarkets}
+                onMarketAction={handleMarketAction}
+              />
+            )
           )}
 
           {activeTab === 'leaderboard' && (
@@ -215,10 +351,40 @@ export default function AaveMaestroApp() {
                 </p>
               </div>
               
-              <LeaderboardTable
-                entries={mockLeaderboard}
-                onShare={handleShareLeaderboard}
-              />
+              {isLoading ? (
+                <Card>
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-sm">
+                        <Skeleton className="h-5 w-5 rounded-full" />
+                        <Skeleton className="h-6 w-36" />
+                      </div>
+                      <Skeleton className="h-4 w-24" />
+                    </div>
+                  </CardHeader>
+                  <CardContent className="p-0">
+                    <div className="space-y-0">
+                      {[...Array(5)].map((_, i) => (
+                        <LeaderboardSkeletonRow key={i} />
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              ) : error ? (
+                <ErrorMessage 
+                  title="Failed to load leaderboard" 
+                  message={error}
+                  onRetry={() => {
+                    setError(null);
+                    // Add retry logic here
+                  }}
+                />
+              ) : (
+                <LeaderboardTable
+                  entries={mockLeaderboard}
+                  onShare={handleShareLeaderboard}
+                />
+              )}
 
               {/* Social Features */}
               <Card>
