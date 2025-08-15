@@ -1,0 +1,14 @@
+{
+  "name": "Aave Maestro",
+  "description": "Aave Maestro is a Base Mini App built with Zara.",
+  "image": "https://dummyimage.com/1200x628/0a0b0d/ffffff.png&text=OG",
+  "external_url": "https://11afb645aa9e4b1daa57ebfa765a38cc-cbb2-ch4b1smu7-vistara.vercel.app",
+  "properties": {
+    "app": {
+      "name": "Aave Maestro",
+      "description": "Aave Maestro is a Base Mini App built with Zara.",
+      "url": "https://11afb645aa9e4b1daa57ebfa765a38cc-cbb2-ch4b1smu7-vistara.vercel.app",
+      "icon": "https://0co.to/images/zara-2.png"
+    }
+  }
+}

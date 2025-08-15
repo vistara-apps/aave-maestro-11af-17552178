@@ -1,0 +1,90 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: 240 80% 60%;
+    --accent: 170 60% 55%;
+    --bg: 220 15% 10%;
+    --surface: 220 15% 15%;
+    --text-primary: 0 0% 95%;
+    --text-secondary: 0 0% 70%;
+    --border: 220 15% 25%;
+    --success: 142 76% 36%;
+    --warning: 38 92% 50%;
+    --error: 0 84% 60%;
+  }
+  
+  body {
+    @apply bg-bg text-textPrimary font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary hover:bg-primary/90 text-white px-lg py-md rounded-md transition-all duration-200 font-medium shadow-lg hover:shadow-glow;
+  }
+  
+  .btn-secondary {
+    @apply bg-surface hover:bg-surface/80 text-textPrimary px-lg py-md rounded-md transition-all duration-200 font-medium border border-border;
+  }
+  
+  .btn-accent {
+    @apply bg-accent hover:bg-accent/90 text-bg px-lg py-md rounded-md transition-all duration-200 font-medium shadow-lg;
+  }
+  
+  .card {
+    @apply bg-surface border border-border rounded-lg p-xl shadow-card animate-fade-in;
+  }
+  
+  .card-interactive {
+    @apply card hover:border-accent/50 transition-all duration-200 cursor-pointer hover:shadow-glow;
+  }
+  
+  .input-field {
+    @apply bg-surface border border-border rounded-md px-lg py-md text-textPrimary placeholder:text-textSecondary focus:border-accent focus:outline-none transition-colors duration-200;
+  }
+  
+  .display-text {
+    @apply text-5xl font-bold text-textPrimary;
+  }
+  
+  .headline-text {
+    @apply text-3xl font-semibold text-textPrimary;
+  }
+  
+  .body-text {
+    @apply text-base font-normal leading-7 text-textPrimary;
+  }
+  
+  .caption-text {
+    @apply text-sm font-normal leading-5 text-textSecondary;
+  }
+  
+  .app-container {
+    @apply max-w-4xl mx-auto px-lg;
+  }
+  
+  .grid-layout {
+    @apply grid grid-cols-12 gap-lg;
+  }
+  
+  .metric-card {
+    @apply card p-lg text-center space-y-md hover:border-accent/30 transition-all duration-200;
+  }
+  
+  .portfolio-tabs {
+    @apply flex space-x-sm border-b border-border;
+  }
+  
+  .portfolio-tab {
+    @apply px-lg py-md text-textSecondary hover:text-textPrimary border-b-2 border-transparent hover:border-accent/50 transition-all duration-200 cursor-pointer;
+  }
+  
+  .portfolio-tab-active {
+    @apply portfolio-tab text-accent border-accent;
+  }
+}
