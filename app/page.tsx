@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -200,7 +199,6 @@ export default function AaveMaestroApp() {
 
           {activeTab === 'markets' && (
             <MarketOverview
-              markets={mockAaveMarkets}
               onMarketAction={handleMarketAction}
             />
           )}
