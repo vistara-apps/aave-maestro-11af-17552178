@@ -2,7 +2,7 @@ import useSWR from 'swr';
 import type { AaveMarket } from '@/app/lib/types';
 
 // Constants
-const AAVE_V3_SUBGRAPH_URL = 'https://api.thegraph.com/subgraphs/name/aave/protocol-v3-base';
+const AAVE_V3_SUBGRAPH_URL = 'https://api.thegraph.com/subgraphs/name/aave/protocol-v3';
 const CACHE_TIME = 60 * 1000; // 60 seconds
 
 // Types for the GraphQL response
@@ -68,7 +68,7 @@ const assetIcons: Record<string, string> = {
   'SUSD': '💲',
   'TUSD': '💲',
   'BUSD': '💲',
-  'UST': '🌕',
+  'UST': '🌑',
   'USDP': '💲',
   'EURS': '€',
   'EURT': '€',
@@ -94,7 +94,7 @@ const assetIcons: Record<string, string> = {
   'SAND': '⏳',
   'AXS': '🎮',
   'ILV': '🎮',
-  'APE': '🦍',
+  'APE': '🐍',
   'DPI': '📊',
   'CVX': '🔄',
   'LDO': '🔄',
@@ -347,3 +347,4 @@ export function useAaveMarketStats(markets: AaveMarket[]) {
     assetCount: markets.length,
   };
 }
+
