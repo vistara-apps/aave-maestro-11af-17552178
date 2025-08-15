@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
@@ -23,8 +22,8 @@ export function LeaderboardTable({ entries, onShare }: LeaderboardTableProps) {
     return rank.toString();
   };
 
-  const handleViewProfile = (walletAddress: string) => {
-    openUrl(`https://basescan.org/address/${walletAddress}`);
+  const handleViewProfile = (address: string) => {
+    openUrl(`https://basescan.org/address/${address}`);
   };
 
   return (
@@ -46,9 +45,9 @@ export function LeaderboardTable({ entries, onShare }: LeaderboardTableProps) {
         <div className="space-y-0">
           {entries.map((entry, index) => (
             <div
-              key={entry.entryId}
+              key={entry.id}
               className={`flex items-center justify-between p-lg border-b border-border last:border-b-0 hover:bg-surface/30 transition-colors ${
-                entry.username === 'You' ? 'bg-accent/10 border-accent/20' : ''
+                entry.ens === 'You' ? 'bg-accent/10 border-accent/20' : ''
               }`}
             >
               {/* Rank & User */}
@@ -58,21 +57,21 @@ export function LeaderboardTable({ entries, onShare }: LeaderboardTableProps) {
                 </div>
                 <div className="flex-1">
                   <p className="font-medium">
-                    {entry.username || formatAddress(entry.walletAddress)}
-                    {entry.username === 'You' && (
+                    {entry.ens || formatAddress(entry.address)}
+                    {entry.ens === 'You' && (
                       <span className="ml-sm text-xs bg-accent text-bg px-sm py-1 rounded-sm">
                         YOU
                       </span>
                     )}
                   </p>
-                  <p className="caption-text">{formatAddress(entry.walletAddress)}</p>
+                  <p className="caption-text">{formatAddress(entry.address)}</p>
                 </div>
               </div>
 
               {/* Performance Score */}
               <div className="text-right mr-lg">
                 <p className="font-bold text-accent">
-                  {formatCurrency(entry.performanceMetric, '')}
+                  {formatCurrency(entry.netWorth, '')}
                 </p>
                 <p className="caption-text">Score</p>
               </div>
@@ -82,7 +81,7 @@ export function LeaderboardTable({ entries, onShare }: LeaderboardTableProps) {
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => handleViewProfile(entry.walletAddress)}
+                  onClick={() => handleViewProfile(entry.address)}
                 >
                   <ExternalLink size={16} />
                 </Button>
@@ -104,3 +103,4 @@ export function LeaderboardTable({ entries, onShare }: LeaderboardTableProps) {
     </Card>
   );
 }
+

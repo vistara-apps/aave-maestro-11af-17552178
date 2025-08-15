@@ -1,4 +1,3 @@
-
 "use client";
 
 import { AaveCard } from "./AaveCard";
@@ -24,20 +23,20 @@ export function MarketOverview({ markets, onMarketAction }: MarketOverviewProps)
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-lg text-center">
-            <div>
-              <p className="headline-text text-accent">$145.2M</p>
+            <div className="p-md">
+              <p className="text-2xl md:text-3xl font-bold text-accent">$145.2M</p>
               <p className="caption-text">Total Liquidity</p>
             </div>
-            <div>
-              <p className="headline-text text-success">4.2%</p>
+            <div className="p-md">
+              <p className="text-2xl md:text-3xl font-bold text-success">4.2%</p>
               <p className="caption-text">Avg Supply APY</p>
             </div>
-            <div>
-              <p className="headline-text text-warning">4.8%</p>
+            <div className="p-md">
+              <p className="text-2xl md:text-3xl font-bold text-warning">4.8%</p>
               <p className="caption-text">Avg Borrow APY</p>
             </div>
-            <div>
-              <p className="headline-text">4</p>
+            <div className="p-md">
+              <p className="text-2xl md:text-3xl font-bold">4</p>
               <p className="caption-text">Available Assets</p>
             </div>
           </div>
@@ -50,7 +49,7 @@ export function MarketOverview({ markets, onMarketAction }: MarketOverviewProps)
           <TrendingUp className="text-success" size={20} />
           <h3 className="headline-text">Supply Assets</h3>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md md:gap-lg">
           {markets.map((market) => (
             <AaveCard
               key={`supply-${market.symbol}`}
@@ -68,7 +67,7 @@ export function MarketOverview({ markets, onMarketAction }: MarketOverviewProps)
           <TrendingUp className="text-warning" size={20} />
           <h3 className="headline-text">Borrow Assets</h3>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md md:gap-lg">
           {markets.map((market) => (
             <AaveCard
               key={`borrow-${market.symbol}`}
