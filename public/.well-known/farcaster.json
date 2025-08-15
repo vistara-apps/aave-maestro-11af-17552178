@@ -10,14 +10,14 @@
     "subtitle": "Built with Zara",
     "description": "Aave Maestro is a Base Mini App built with Zara.",
     "iconUrl": "https://0co.to/images/zara-2.png",
-    "homeUrl": "https://11afb645aa9e4b1daa57ebfa765a38cc-cbb2-ch4b1smu7-vistara.vercel.app",
-    "splashImageUrl": "https://dummyimage.com/200x200/0a0b0d/ffffff.png&text=Splash",
+    "homeUrl": "https://11afb645aa9e4b1daa57ebfa765a38cc-dm53-q73ag89x4-vistara.vercel.app",
+    "splashImageUrl": "https://11afb645aa9e4b1daa57ebfa765a38cc-dm53-q73ag89x4-vistara.vercel.app/splash.png",
     "splashBackgroundColor": "#000000",
-    "heroImageUrl": "https://dummyimage.com/1200x628/0a0b0d/ffffff.png&text=Hero",
+    "heroImageUrl": "https://11afb645aa9e4b1daa57ebfa765a38cc-dm53-q73ag89x4-vistara.vercel.app/image.png",
     "tagline": "Aave Maestro",
     "screenshotUrls": [
-      "https://dummyimage.com/1200x628/0a0b0d/ffffff.png&text=Shot1",
-      "https://dummyimage.com/1200x628/0a0b0d/ffffff.png&text=Shot2"
+      "https://11afb645aa9e4b1daa57ebfa765a38cc-dm53-q73ag89x4-vistara.vercel.app/screenshot.png",
+      "https://11afb645aa9e4b1daa57ebfa765a38cc-dm53-q73ag89x4-vistara.vercel.app/screenshot.png"
     ],
     "primaryCategory": "social",
     "tags": [
@@ -25,6 +25,6 @@
       "miniapp",
       "onchainkit"
     ],
-    "webhookUrl": "https://11afb645aa9e4b1daa57ebfa765a38cc-cbb2-ch4b1smu7-vistara.vercel.app/api/webhook"
+    "webhookUrl": "https://11afb645aa9e4b1daa57ebfa765a38cc-dm53-q73ag89x4-vistara.vercel.app/api/webhook"
   }
 }
