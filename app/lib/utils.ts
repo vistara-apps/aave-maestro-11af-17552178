@@ -30,6 +30,11 @@ export function truncateAddress(address: string, start = 6, end = 4): string {
   return `${address.slice(0, start)}...${address.slice(-end)}`
 }
 
+// Alias for truncateAddress to maintain compatibility
+export function formatAddress(address: string, start = 6, end = 4): string {
+  return truncateAddress(address, start, end)
+}
+
 export function calculateHealthFactor(
   totalCollateral: number,
   totalDebt: number,
@@ -46,6 +51,13 @@ export function getHealthFactorColor(healthFactor: number): string {
   return 'text-red-500'
 }
 
+export function getHealthFactorStatus(healthFactor: number): string {
+  if (healthFactor >= 2) return 'Excellent'
+  if (healthFactor >= 1.5) return 'Good'
+  if (healthFactor >= 1.1) return 'Warning'
+  return 'Danger'
+}
+
 export function formatTimeAgo(date: Date): string {
   const now = new Date()
   const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000)
@@ -55,3 +67,4 @@ export function formatTimeAgo(date: Date): string {
   if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)}h ago`
   return `${Math.floor(diffInSeconds / 86400)}d ago`
 }
+

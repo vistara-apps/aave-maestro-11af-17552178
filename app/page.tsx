@@ -15,7 +15,7 @@ import {
   mockPositions, 
   mockLeaderboard 
 } from "./lib/mock-data";
-import type { AaveMarket, AavePosition, LeaderboardEntry } from "./lib/types";
+import type { AaveMarket, Position, LeaderboardEntry } from "./lib/types";
 import { 
   BarChart3, 
   Wallet, 
@@ -29,7 +29,7 @@ import {
 import { useNotification, useOpenUrl } from "@coinbase/onchainkit/minikit";
 import { useToast, ToastContainer } from "./components/ui/toast";
 import { ErrorMessage } from "./components/ui/error-message";
-import { AaveCardSkeleton, PositionSkeletonRow, LeaderboardSkeletonRow } from "./components/ui/skeleton";
+import { AaveCardSkeleton, PositionSkeletonRow, LeaderboardSkeletonRow, Skeleton } from "./components/ui/skeleton";
 
 const mockPortfolios = [
   { id: 'main', name: 'Main Portfolio', walletCount: 2 },
@@ -76,20 +76,20 @@ export default function AaveMaestroApp() {
     }
   };
 
-  const handlePositionAction = (action: string, position: AavePosition) => {
-    console.log(`${action} action for position ${position.positionId}`);
+  const handlePositionAction = (action: string, position: Position) => {
+    console.log(`${action} action for position ${position.id}`);
     
     try {
       sendNotification({
-        title: `Manage ${position.assetSymbol} Position`,
-        body: `${action} action initiated for ${position.assetSymbol}`
+        title: `Manage ${position.symbol} Position`,
+        body: `${action} action initiated for ${position.symbol}`
       });
       
       // Show success toast
       showToast({
         variant: "success",
         title: `Position ${action} initiated`,
-        description: `Your ${action} action for ${position.assetSymbol} has been initiated.`
+        description: `Your ${action} action for ${position.symbol} has been initiated.`
       });
     } catch (err) {
       console.error(`Error during position ${action}:`, err);
@@ -418,3 +418,4 @@ export default function AaveMaestroApp() {
     </AppShell>
   );
 }
+

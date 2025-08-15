@@ -1,54 +1,45 @@
-
-export interface User {
-  userId: string;
-  walletAddress: string;
-  email?: string;
-  createdAt: Date;
-  planType: 'free' | 'premium';
-}
-
-export interface Portfolio {
-  portfolioId: string;
-  userId: string;
-  name: string;
-  linkedWalletAddresses: string[];
-  createdAt: Date;
-}
-
-export interface AavePosition {
-  positionId: string;
-  portfolioId: string;
-  assetSymbol: string;
-  amountDeposited: string;
-  amountBorrowed: string;
-  currentHealthFactor: number;
-  lastUpdated: Date;
-}
-
-export interface LeaderboardEntry {
-  entryId: string;
-  userId: string;
-  walletAddress: string;
-  username?: string;
-  performanceMetric: number;
-  rank: number;
-  updateTimestamp: Date;
-}
-
 export interface AaveMarket {
-  symbol: string;
+  id: string;
   name: string;
+  symbol: string;
+  icon?: string;
+  price: number;
+  change24h: number;
   supplyAPY: number;
   borrowAPY: number;
-  totalSupply: string;
-  totalBorrow: string;
-  icon: string;
+  totalSupply: number;
+  totalBorrow: number;
+  liquidityAvailable: number;
+}
+
+export interface Position {
+  id: string;
+  asset: string;
+  symbol: string;
+  icon?: string;
+  amount: number;
+  value: number;
+  apy: number;
+  type: 'supply' | 'borrow';
 }
 
 export interface PortfolioSummary {
-  totalSupplied: string;
-  totalBorrowed: string;
-  netWorth: string;
+  netWorth: number;
+  totalSupplied: number;
+  totalBorrowed: number;
   healthFactor: number;
-  dailyEarnings: string;
+  availableToBorrow: number;
 }
+
+export interface LeaderboardEntry {
+  id: string;
+  rank: number;
+  address: string;
+  ens?: string;
+  netWorth: number;
+  totalSupplied: number;
+  totalBorrowed: number;
+  healthFactor: number;
+  change24h: number;
+}
+
